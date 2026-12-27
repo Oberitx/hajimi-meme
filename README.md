@@ -8,7 +8,7 @@
 
 48 张无字透明贴纸，蓝紫猫耳、粉金异瞳和一枚四角星。从早安到晚安，从排队等卡到显存爆了。
 
-[下载整套 ZIP](https://github.com/Oberitx/hajimi-meme/archive/refs/heads/main.zip) · [看全图](preview.png) · [拿单张 PNG](hd/) · [跳到鸣谢](#credits)
+[下载整套 ZIP](https://github.com/Oberitx/hajimi-meme/archive/refs/heads/main.zip) · [看全图](preview.png) · [拿单张 PNG](hd/) · [AI 一键配置](AI-SETUP.md) · [跳到鸣谢](#credits)
 
 ## 直接用
 
@@ -22,7 +22,17 @@
 
 ## 让助手自己挑一张
 
-在能显示本地 Markdown 图片的桌面聊天里，打开解压后的项目目录，把下面这段发给助手。图片名称与小白龙版的 48 个场景一一对应，建议保留各自的独立目录。
+支持自动安装脚本与 AI 引导协议（详见 [AI-SETUP.md](AI-SETUP.md)）。在解压后的目录运行零依赖脚本即可安全备份并写入标记区，不覆盖你原有的规则或其他表情包（需要 Node.js 18+）：
+
+```sh
+node install.mjs --target antigravity --dry-run
+node install.mjs --target antigravity
+node install.mjs --target antigravity --check
+```
+
+`--target` 支持 `antigravity`（自动探测是否已装 `agy-meme`，未装则走原生规则）、`codex` 与 `custom --rules-file <路径>`；卸载只需把最后一步换成 `--uninstall`。
+
+如果不方便跑脚本，也可以直接在能显示本地 Markdown 图片的桌面聊天里打开解压后的项目目录，把下面这段发给助手。图片名称与小白龙版的 48 个场景一一对应，建议保留各自的独立目录。
 
 > 把当前项目的 `stickers` 目录作为哈基米表情库，记下它的绝对路径。用 `packs/hajimi-meme/memes.json` 里的场景选图，把 `file_name` 的后缀换成 `.png`，直接从 `stickers` 取图。轻松聊天时可以在回复末尾单独一行用 Markdown 展示一张贴切的表情，别连续发同一张。比如正在敲代码用 `working.png`，确认修好才用 `fix.png`。严肃话题、纯代码、正式交付和对外内容里跳过。不要改动其他设置。
 
