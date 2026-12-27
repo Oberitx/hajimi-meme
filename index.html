@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f9f8ff">
+<title>哈基米表情包 · Hajimi Meme</title>
+<link rel="icon">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#322852;--gray:#6d6588;--purple:#6748c6;--line:#e5def4;--paper:#f9f8ff}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+button,input,a{font:inherit;color:inherit}
+button,a{cursor:pointer;text-decoration:none;touch-action:manipulation}
+button{border:0;padding:0;background:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e07dba;outline-offset:3px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex:none}
+[hidden]{display:none!important}
+.page{width:min(1392px,93%);margin:auto}
+header,.brand,.tools,nav,.meta,.row,.navbtn,.copy,a,.search,footer,.close{display:flex;align-items:center}
+header,footer,.meta,.tools{justify-content:space-between}
+header{gap:16px;padding:30px 0 24px}
+.brand{gap:14px}
+.brand svg{width:66px;height:57px;stroke-width:2.5}
+h1,h2,p{margin:0}
+h1{font-size:28px;line-height:1.35;letter-spacing:.03em;font-weight:850}
+.eyebrow{color:var(--purple);font-size:11px;font-weight:800;letter-spacing:.22em;margin-top:3px}
+.search{padding:0 16px;gap:10px;width:min(340px,42%);height:46px;color:var(--gray);background:white;border:1px solid #ded7ee;border-radius:16px}
+.search:focus-within{border-color:var(--purple);box-shadow:0 0 0 3px #6748c61a}
+.search input{padding:0;min-width:0;background:none;border:0;outline:none;flex:1;color:var(--ink)}
+.search input::placeholder{color:#837d99}
+kbd{padding:1px 6px;border:1px solid var(--line);border-radius:5px;font:13px monospace;background:var(--paper)}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,27vw,382px);gap:26px;align-items:start}
+.tools{gap:8px;margin-bottom:16px}
+nav{gap:3px}
+nav button{height:39px;padding:0 clamp(12px,1.2vw,22px);font-weight:600;color:var(--gray);border-radius:22px;white-space:nowrap}
+nav button:hover{background:#ebe6fc}
+nav [aria-pressed=true],nav [aria-pressed=true]:hover{background:var(--ink);color:white}
+#count{font-size:14px;color:var(--gray);white-space:nowrap;font-variant-numeric:tabular-nums}
+#items{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.tile{position:relative;display:flex;align-items:center;flex-direction:column;gap:5px;padding:10px 6px 9px;border-radius:20px;background:white;border:1px solid #ebe7f7;font-size:14px;font-weight:560;transition:background .15s,border-color .15s}
+.tile img{display:block;width:90%;aspect-ratio:1;max-width:122px;transition:transform .2s ease}
+.tile[aria-pressed=true]{background:#f1ebff;border-color:#8b69ea;box-shadow:inset 0 0 0 1px #8b69ea;color:#5931aa}
+.tile[aria-pressed=true]::after{content:"";clip-path:polygon(50% 0,66% 34%,100% 50%,66% 66%,50% 100%,34% 66%,0 50%,34% 34%);position:absolute;right:5px;top:5px;width:15px;height:15px;background:#8b69ea}
+@media(hover:hover){.tile:hover{border-color:#b7a0f0}.tile:hover img{transform:translateY(-3px) rotate(-4deg) scale(1.04)}}
+#side{position:sticky;top:18px}
+.preview{background:white;padding:14px 14px 17px;border:1px solid var(--line);border-radius:30px;box-shadow:0 14px 40px -25px #7052b46e}
+.art{overflow:hidden;position:relative;display:grid;place-items:center;isolation:isolate;border-radius:19px;aspect-ratio:1.04;background:radial-gradient(ellipse at bottom right,#ffe1ed,transparent 72%),linear-gradient(135deg,#dcd4ff,#f3e9ff)}
+.art::before{content:"";position:absolute;inset:0;z-index:-2;background-image:radial-gradient(#ffffffab 1px,transparent 1.5px);background-size:17px 17px}
+.art::after{content:"";position:absolute;width:76%;aspect-ratio:1;z-index:-1;border-radius:50%;background:#fffcfe5c;box-shadow:0 0 0 10px #fffcfe28}
+.art img{width:77%;display:block;aspect-ratio:1;filter:drop-shadow(0 10px 8px #58346333);transform:rotate(-3deg)}
+.art svg{position:absolute;inset:0;width:100%;height:100%;stroke:none;pointer-events:none}
+.meta{margin:18px 4px;text-align:center}
+h2{font-size:23px;font-weight:800;line-height:1.35}
+#slug{display:block;font:13px/1.6 ui-monospace,monospace;color:var(--gray);margin-top:4px}
+.navbtn,.close{border-radius:50%;justify-content:center;background:#f4f1fd;color:#665087;width:37px;height:37px;flex:none}
+.navbtn:disabled{opacity:.32;cursor:default}
+.navbtn:hover:not(:disabled),.close:hover,a:hover{background:#efe9ff;color:#5738b1}
+.row,.copy,a{gap:8px;justify-content:center}
+.copy,a{height:46px;border-radius:14px;font-weight:650}
+.copy{width:100%;background:var(--purple);color:white;font-size:16px}
+.copy:hover{background:#573aae}
+.copy:disabled{opacity:.6}
+.row{margin-top:9px}
+a{flex:1;border:1px solid var(--line);font-size:14px;color:#4e436b}
+a svg{width:17px}
+#message{font-size:14px;color:var(--purple);text-align:center;margin-top:11px}
+#local-help{font-size:13px;line-height:1.65;color:var(--gray);margin:10px 4px 0}
+footer{border-top:1px solid var(--line);margin:32px 0 0;padding:20px 0 26px;color:var(--gray);font-size:13px}
+footer button,#clear{color:var(--purple);font-weight:600}
+#empty{text-align:center;padding:48px 0 80px}
+#empty p{margin:12px 0;color:var(--gray)}
+dialog{padding:0;background:transparent;border:none;width:min(385px,92%);max-height:95dvh;border-radius:30px;color:inherit}
+dialog::backdrop{background:#2f234d7a;backdrop-filter:blur(4px)}
+.close{position:absolute;z-index:2;right:23px;top:23px;background:#fff}
+body:has(dialog[open]){overflow:hidden}
+@media(min-width:1450px){#items{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:1280px){#items{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:1100px){#items{grid-template-columns:repeat(5,minmax(0,1fr))}main{gap:18px}nav button{padding:0 10px}}
+@media(max-width:960px){main{display:block}#side{display:none}#items{grid-template-columns:repeat(6,minmax(0,1fr))}.page{width:94%}nav button{padding:0 14px}}
+@media(max-width:720px){#items{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}h1{font-size:23px}.brand{gap:8px}.brand svg{width:53px}.search{width:44%;font-size:14px}kbd{display:none}nav button{padding:0 12px}}
+@media(max-width:600px){
+  header{flex-direction:column;gap:14px;padding:18px 0 12px}.page{width:92%}.search{width:100%;height:44px;font-size:16px}
+  #items{grid-template-columns:repeat(4,minmax(0,1fr))}.tile{gap:3px;font-size:12px;padding:7px 2px;border-radius:14px}
+  nav{justify-content:space-between;flex:1;gap:0}nav button{height:35px;padding:0 2.2vw;font-size:14px}
+  #count{position:absolute;clip-path:inset(50%)}.tools{margin-bottom:12px}footer{font-size:12px}
+}
+@media(max-width:440px){#items{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{font-size:14px}nav button{padding:0 1.65vw}}
+@media(max-width:350px){nav button,.tile{font-size:12px}a{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 72 62" aria-hidden="true"><path stroke="#493573" fill="#c3b5ff" stroke-linejoin="round" d="M7 35Q4 25 7 6Q16 7 26 16Q35 13 45 16Q56 7 65 6Q68 22 64 34Q70 56 35 57Q1 55 7 35Z"/><path stroke="#654a88" fill="#fff8fd" d="M11 37Q13 17 35 29Q58 17 60 37Q62 53 35 53Q9 53 11 37Z"/><path stroke="#493573" d="M30 42q3 5 6 0q3 5 6 0"/><ellipse cx="23" cy="38" rx="3" ry="5" fill="#d54b8d" stroke="none"/><ellipse cx="48" cy="38" rx="3" ry="5" fill="#d78c26" stroke="none"/><path stroke="#563961" fill="#ffda88" d="M55 1L59 12L70 16L59 20L55 31L51 20L40 16L51 12Z"/></svg>
+      <div><h1>哈基米表情包</h1><p class="eyebrow" lang="en">HAJIMI MEME</p></div>
+    </div>
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="搜索表情" placeholder="搜一搜，试试「摸鱼」或 bug" autocomplete="off"><kbd>/</kbd></label>
+  </header>
+  <main>
+    <section aria-label="贴纸列表">
+      <div class="tools"><nav aria-label="按分类筛选"></nav><span id="count" role="status"></span></div>
+      <div id="items"></div>
+      <div id="empty" hidden><img width="128" alt=""><p>没找到这张表情，换个词试试？</p><button id="clear">查看全部</button></div>
+    </section>
+    <aside id="side">
+      <section class="preview" aria-label="表情预览">
+        <div class="art">
+          <img id="large" alt="哈基米接单" width="320" height="320" style="height:auto">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path id="star" d="M10 7Q11 14 16 14Q11 15 10 21Q9 15 4 14Q9 13 10 7" fill="#fff"/><use href="#star" transform="translate(76 60) scale(1.1)" style="color:#ffa"/><path fill="#ffcc6c" d="m88 10 1.8 5.2L95 17l-5.2 1.8L88 24l-1.8-5.2L81 17l5.2-1.8z"/><path fill="#ff90c3" d="M10 87Q1 81 5 78Q7 77 10 80Q13 76 15 78Q18 81 10 87"/></svg>
+        </div>
+        <div class="meta">
+          <button class="navbtn" id="prev" aria-label="上一张"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+          <div aria-live="polite"><h2 id="name"></h2><span id="slug"></span></div>
+          <button class="navbtn" id="next" aria-label="下一张"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+        <button class="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5Q15 3 13 3H5Q3 3 3 5V13Q3 15 5 15"/></svg><span>复制 PNG</span></button>
+        <div class="row">
+          <a id="small" download><svg viewBox="0 0 24 24" aria-hidden="true"><path id="dl" d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>148 px</a>
+          <a id="big" download><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#dl"/></svg>320 px</a>
+        </div>
+        <p id="message" role="status" hidden></p>
+        <p id="local-help" hidden>本地打开时，部分浏览器限制一键复制和下载。可右键或长按上方大图复制，也可点选尺寸再另存图片。</p>
+      </section>
+    </aside>
+  </main>
+  <footer><span>Hajimi Meme · 48 张透明 PNG</span><button id="top">回到顶部 ↑</button></footer>
+</div>
+<dialog aria-labelledby="name"><button class="close" aria-label="关闭预览"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></dialog>
+<script>
+'use strict';
+const embedded = null;
+const src = (folder, id) => embedded?.[folder][id] || folder + '/' + id + '.png';
+const localFiles = !embedded && location.protocol === 'file:';
+const groups = {
+  日常: ['roger 接单 收到敬礼OK','working 敲代码 干活键盘写代码加班','queue 等卡 排队等待','coffee 喝咖啡 摸鱼休息','note 做笔记 记下记住','morning 早安 早上好','night 晚安 睡觉','bye 下班 拜拜再见收工'],
+  进展: ['passed 测试全过 通过成功','nice 点赞 棒赞','gain 指标上涨 涨分','launch 任务启动 开始起飞火箭','lightbulb 灵感 灯泡想到了','ship 交付 快递打包','party 庆祝 撒花开心','fix 已修复 修好扳手'],
+  思考: ['inspect 查日志 放大镜排查','dizzy 迷惑 晕乎乎','compare 核对口径 对比','think 思考 想想疑问','shock 惊讶 震惊','lost 线索乱了 头大','sample 抽样 试管实验','doubt 半信半疑 怀疑真的假的'],
+  吐槽: ['bug 老问题复现 又是它虫子','stop 暂停 停止等等','rerun 又要重训 重跑','squish 抓虫 敲打锤子','oom 显存不足 显卡爆了','nope 打叉 拒绝不行','fire 猫猫喷火 生气','push 再冲一次 加油努力'],
+  低落: ['oops 我的锅 对不起认错哭','spent 累瘫 没电好累','diverged 实验跑飞 爆炸发散','timeout 等到超时 闹钟','down 掉分 下降','disconnect 断线 断开连接','empty 零结果 啥也没有','rain 小失落 下雨难过'],
+  互动: ['love 比心 喜欢爱心','hide 探头 偷看','wish 许愿 祈祷','flowers 送花致谢 谢谢感谢','blush 被夸害羞 脸红','hug 抱抱 拥抱','snack 递饼干 零食','awkward 小尴尬 流汗']
+};
+const $ = selector => document.querySelector(selector);
+const preview = $('.preview'), dialog = $('dialog'), mobile = matchMedia('(max-width:960px)');
+const search = $('input'), large = $('#large'), message = $('#message');
+$('link[rel="icon"]').href = src('stickers', 'roger');
+$('#empty img').src = src('stickers', 'empty');
+$('#local-help').hidden = !localFiles;
+const entries = Object.entries(groups).flatMap(([category, rows]) => rows.map(row => {
+  const [id, title] = row.split(' ');
+  const button = document.createElement('button');
+  button.className = 'tile';
+  button.title = title + ' · ' + id;
+  const image = new Image();
+  image.src = src('hd', id);
+  image.alt = '';
+  button.append(image, title);
+  button.addEventListener('click', () => select(id, true));
+  return {category, id, title, button, keys: (category + ' ' + row).toLowerCase()};
+}));
+let category = '全部', current, results;
+for (const name of ['全部', ...Object.keys(groups)]) {
+  const button = document.createElement('button');
+  button.textContent = name;
+  button.onclick = () => {category = name; filter()};
+  $('nav').append(button);
+}
+function filter() {
+  const terms = search.value.toLowerCase().trim().replace(/\.png$/, '').split(/\s+/);
+  results = entries.filter(item => (category === '全部' || item.category === category) && terms.every(word => item.keys.includes(word)));
+  for (const button of $('nav').children) button.setAttribute('aria-pressed', button.textContent === category);
+  $('#items').replaceChildren(...results.map(item => item.button));
+  $('#count').textContent = results.length + ' 张';
+  $('#empty').hidden = !!results.length;
+  $('#side').hidden = !results.length;
+  if (results.length) select(results.includes(current) ? current.id : results[0].id);
+}
+function select(id, show = false) {
+  current = results.find(item => item.id === id);
+  for (const item of results) item.button.setAttribute('aria-pressed', item === current);
+  $('#name').textContent = current.title;
+  $('#slug').textContent = id + '.png';
+  large.src = src('hd', id);
+  large.alt = '哈基米' + current.title;
+  for (const [selector, folder, size] of [['#small', 'stickers', 148], ['#big', 'hd', 320]]) {
+    const link = $(selector);
+    link.href = src(folder, id);
+    link.download = id + '.png';
+    if (localFiles) {link.target = '_blank'; link.rel = 'noopener'}
+    link.title = (localFiles ? '打开后可另存 ' : '下载 ') + size + ' × ' + size + ' PNG';
+    link.setAttribute('aria-label', link.title);
+  }
+  $('#prev').disabled = $('#next').disabled = results.length < 2;
+  message.hidden = true;
+  if (show && mobile.matches) {dialog.append(preview); dialog.showModal()}
+}
+function move(delta) {
+  if (!results.length) return;
+  select(results[(results.indexOf(current) + delta + results.length) % results.length].id);
+  if (!dialog.open) current.button.scrollIntoView({block:'nearest'});
+}
+$('#prev').onclick = () => move(-1);
+$('#next').onclick = () => move(1);
+$('#top').onclick = () => scrollTo(0, 0);
+$('#clear').onclick = () => {search.value = ''; category = '全部'; filter(); search.focus()};
+$('.close').onclick = () => dialog.close();
+dialog.onclose = () => $('#side').append(preview);
+dialog.onclick = e => {if (e.target === dialog) dialog.close()};
+mobile.addEventListener('change', () => {if (dialog.open) dialog.close()});
+search.oninput = filter;
+document.addEventListener('keydown', e => {
+  if (e.target === search || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+  if (e.key === '/' && !dialog.open) {e.preventDefault(); search.focus()}
+  if (['ArrowLeft','ArrowRight'].includes(e.key) && (dialog.open || !mobile.matches)) {
+    move(e.key === 'ArrowLeft' ? -1 : 1);
+    if (e.target.classList.contains('tile')) current.button.focus();
+  }
+});
+$('.copy').onclick = async function () {
+  const item = current;
+  this.disabled = true;
+  try {
+    if (!navigator.clipboard?.write || !window.ClipboardItem) throw Error();
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 320;
+    const png = large.decode().then(() => {
+      if (current !== item) throw Error();
+      canvas.getContext('2d').drawImage(large, 0, 0);
+      return new Promise((resolve,reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(), 'image/png'));
+    });
+    await navigator.clipboard.write([new ClipboardItem({'image/png': png})]);
+    message.textContent = '已复制「' + item.title + '」';
+  } catch {
+    message.textContent = localFiles ? '请改用手动复制。' : '未能复制。请右键或长按上方大图，选择「复制图片」。';
+  } finally {
+    if (current === item) message.hidden = false;
+    this.disabled = false;
+  }
+};
+filter();
+</script>
+</body>
+</html>
