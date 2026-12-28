@@ -34,7 +34,7 @@ node install.mjs --target antigravity --check
 
 如果不方便跑脚本，也可以直接在能显示本地 Markdown 图片的桌面聊天里打开解压后的项目目录，把下面这段发给助手。图片名称与小白龙版的 48 个场景一一对应，建议保留各自的独立目录。
 
-> 把当前项目的 `stickers` 目录作为哈基米表情库，记下它的绝对路径。用 `packs/hajimi-meme/memes.json` 里的场景选图，把 `file_name` 的后缀换成 `.png`，直接从 `stickers` 取图。轻松聊天时可以在回复末尾单独一行用 Markdown 展示一张贴切的表情，别连续发同一张。比如正在敲代码用 `working.png`，确认修好才用 `fix.png`。严肃话题、纯代码、正式交付和对外内容里跳过。不要改动其他设置。
+> 把当前项目的 `stickers` 目录作为哈基米表情库，记下它的绝对路径。用 `packs/hajimi-meme/memes.json` 里的场景选图，把 `file_name` 的后缀换成 `.png`，直接从 `stickers` 取图。轻松聊天时可以在回复末尾单独一行用 Markdown 展示一张贴切的表情（方括号留空写作 `![](<绝对路径>)`，避免表情下方显示小字），别连续发同一张。比如正在敲代码用 `working.png`，确认修好才用 `fix.png`。严肃话题、纯代码、正式交付和对外内容里跳过。不要改动其他设置。
 
 ### 已经装了 agy-meme？
 

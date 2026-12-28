@@ -62,6 +62,7 @@ test('antigravity native install, dry-run, check, coexistence backup, and uninst
     const updated = readFileSync(rulesFile, 'utf8');
     assert.ok(updated.includes('保留我的小白龙 codex-meme 规则。'));
     assert.ok(updated.includes(MARKER_START) && updated.includes(MARKER_END));
+    assert.ok(updated.includes('![](<'));
     assert.equal(readdirSync(path.join(home, '.gemini', 'hajimi-meme')).length, 48);
 
     // check passes
